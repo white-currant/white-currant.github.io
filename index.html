@@ -41,13 +41,21 @@
   }
 
   /* nav */
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; gap: 12px; }
   .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
   .logo {
     width: 32px; height: 32px; border-radius: 9px; display: block;
     box-shadow: 0 4px 16px rgba(99,102,241,0.3);
   }
+  .nav-right { display: flex; align-items: center; gap: 16px; }
   nav a.contact { color: var(--indigo-400); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .lang-switch { display: inline-flex; background: var(--card); border: 1px solid var(--edge); border-radius: 999px; padding: 3px; }
+  .lang-switch button {
+    appearance: none; border: none; background: transparent; color: var(--text-sec);
+    font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
+    padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s;
+  }
+  .lang-switch button.active { background: var(--indigo-400); color: #0b0b0f; }
 
   /* hero */
   header { padding: 56px 0 36px; text-align: center; }
@@ -125,7 +133,13 @@
         <img class="logo" src="icon.png" alt="Gymfy app icon" width="32" height="32">
         Gymfy
       </div>
-      <a class="contact" href="mailto:yulionprimary@gmail.com">Contact</a>
+      <div class="nav-right">
+        <a class="contact" href="mailto:yulionprimary@gmail.com" data-i18n="contact">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set="en">EN</button>
+          <button type="button" data-set="ru">RU</button>
+        </div>
+      </div>
     </nav>
 
     <header>
@@ -142,65 +156,130 @@
                   stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="93"
                   transform="rotate(-90 60 60)"/>
         </svg>
-        <div class="ring-label"><b>5/7</b><small>Weekly goal</small></div>
+        <div class="ring-label"><b>5/7</b><small data-i18n="ring">Weekly goal</small></div>
       </div>
-      <h1>Your training,<br><span class="accent">made visible</span></h1>
-      <p class="lead">Gymfy is a clean, private workout tracker. Log your sets in seconds, hit your weekly goal, and watch your strength actually grow — all on your own device.</p>
+      <h1 data-i18n="hero.title">Your training,<br><span class="accent">made visible</span></h1>
+      <p class="lead" data-i18n="hero.lead">Gymfy is a clean, private workout tracker. Log your sets in seconds, hit your weekly goal, and watch your strength actually grow — all on your own device.</p>
     </header>
 
     <section class="features">
 
       <div class="row">
-        <div class="phone"><div class="frame"><img src="screenshots/editor.png" alt="Gymfy workout logging screen with a live timer and sets" loading="lazy"></div></div>
+        <div class="phone"><div class="frame"><img src="screenshots/en/editor.png" data-en="screenshots/en/editor.png" data-ru="screenshots/ru/editor.png" alt="Gymfy workout logging screen with a live timer and sets" loading="lazy"></div></div>
         <div class="copy">
-          <span class="tag t-emerald">Logging</span>
-          <h3>Log every set in seconds</h3>
-          <p>Start a session and tap in reps and weight as you go. A live timer keeps time, smart targets carry over from your last workout, and you can pause whenever you rest.</p>
+          <span class="tag t-emerald" data-i18n="f1.tag">Logging</span>
+          <h3 data-i18n="f1.h">Log every set in seconds</h3>
+          <p data-i18n="f1.p">Start a session and tap in reps and weight as you go. A live timer keeps time, smart targets carry over from your last workout, and you can pause whenever you rest.</p>
         </div>
       </div>
 
       <div class="row reverse">
-        <div class="phone"><div class="frame"><img src="screenshots/dashboard.png" alt="Gymfy dashboard with a weekly goal ring and progress chart" loading="lazy"></div></div>
+        <div class="phone"><div class="frame"><img src="screenshots/en/dashboard.png" data-en="screenshots/en/dashboard.png" data-ru="screenshots/ru/dashboard.png" alt="Gymfy dashboard with a weekly goal ring and progress chart" loading="lazy"></div></div>
         <div class="copy">
-          <span class="tag t-indigo">Weekly goals</span>
-          <h3>Hit your weekly goal</h3>
-          <p>Set how many sessions you want each week and watch the ring fill as you train. Your next suggested workout is always one tap away on the home screen.</p>
+          <span class="tag t-indigo" data-i18n="f2.tag">Weekly goals</span>
+          <h3 data-i18n="f2.h">Hit your weekly goal</h3>
+          <p data-i18n="f2.p">Set how many sessions you want each week and watch the ring fill as you train. Your next suggested workout is always one tap away on the home screen.</p>
         </div>
       </div>
 
       <div class="row">
-        <div class="phone"><div class="frame"><img src="screenshots/analytics.png" alt="Gymfy analytics chart showing working weight progress over time" loading="lazy"></div></div>
+        <div class="phone"><div class="frame"><img src="screenshots/en/analytics.png" data-en="screenshots/en/analytics.png" data-ru="screenshots/ru/analytics.png" alt="Gymfy analytics chart showing working weight progress over time" loading="lazy"></div></div>
         <div class="copy">
-          <span class="tag t-amber">Progress</span>
-          <h3>See what's actually growing</h3>
-          <p>Track your working weight, volume and frequency over time. Clean charts show real progress per exercise — so you train on data, not guesswork.</p>
+          <span class="tag t-amber" data-i18n="f3.tag">Progress</span>
+          <h3 data-i18n="f3.h">See what's actually growing</h3>
+          <p data-i18n="f3.p">Track your working weight, volume and frequency over time. Clean charts show real progress per exercise — so you train on data, not guesswork.</p>
         </div>
       </div>
 
       <div class="row reverse">
-        <div class="phone"><div class="frame"><img src="screenshots/history.png" alt="Gymfy history list of past workouts with logged sets" loading="lazy"></div></div>
+        <div class="phone"><div class="frame"><img src="screenshots/en/history.png" data-en="screenshots/en/history.png" data-ru="screenshots/ru/history.png" alt="Gymfy history list of past workouts with logged sets" loading="lazy"></div></div>
         <div class="copy">
-          <span class="tag t-lime">History</span>
-          <h3>Your whole log, organized</h3>
-          <p>Every past session in a clean list or calendar view. Tap any workout to review or edit the exact sets, reps and weights you logged.</p>
+          <span class="tag t-lime" data-i18n="f4.tag">History</span>
+          <h3 data-i18n="f4.h">Your whole log, organized</h3>
+          <p data-i18n="f4.p">Every past session in a clean list or calendar view. Tap any workout to review or edit the exact sets, reps and weights you logged.</p>
         </div>
       </div>
 
     </section>
 
     <div class="band">
-      <h2>Your data stays yours</h2>
-      <p>Gymfy stores everything locally on your device. No accounts, no servers, no third-party trackers or analytics. Read the full <a href="privacy.html" style="color: var(--emerald-400);">privacy policy</a>.</p>
+      <h2 data-i18n="band.h">Your data stays yours</h2>
+      <p data-i18n="band.p">Gymfy stores everything locally on your device. No accounts, no servers, no third-party trackers or analytics. Read the full <a href="privacy.html" style="color: var(--emerald-400);">privacy policy</a>.</p>
     </div>
 
     <footer>
       <div class="footlinks">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="mailto:yulionprimary@gmail.com">Support</a>
+        <a href="privacy.html" data-i18n="foot.privacy">Privacy Policy</a>
+        <a href="mailto:yulionprimary@gmail.com" data-i18n="foot.support">Support</a>
       </div>
       © 2026 Gymfy · YulionApps
     </footer>
 
   </div>
+
+  <script>
+    (function () {
+      var T = {
+        en: {
+          docTitle: "Gymfy — a clean workout tracker",
+          contact: "Contact",
+          ring: "Weekly goal",
+          "hero.title": 'Your training,<br><span class="accent">made visible</span>',
+          "hero.lead": "Gymfy is a clean, private workout tracker. Log your sets in seconds, hit your weekly goal, and watch your strength actually grow — all on your own device.",
+          "f1.tag": "Logging", "f1.h": "Log every set in seconds",
+          "f1.p": "Start a session and tap in reps and weight as you go. A live timer keeps time, smart targets carry over from your last workout, and you can pause whenever you rest.",
+          "f2.tag": "Weekly goals", "f2.h": "Hit your weekly goal",
+          "f2.p": "Set how many sessions you want each week and watch the ring fill as you train. Your next suggested workout is always one tap away on the home screen.",
+          "f3.tag": "Progress", "f3.h": "See what's actually growing",
+          "f3.p": "Track your working weight, volume and frequency over time. Clean charts show real progress per exercise — so you train on data, not guesswork.",
+          "f4.tag": "History", "f4.h": "Your whole log, organized",
+          "f4.p": "Every past session in a clean list or calendar view. Tap any workout to review or edit the exact sets, reps and weights you logged.",
+          "band.h": "Your data stays yours",
+          "band.p": 'Gymfy stores everything locally on your device. No accounts, no servers, no third-party trackers or analytics. Read the full <a href="privacy.html" style="color: var(--emerald-400);">privacy policy</a>.',
+          "foot.privacy": "Privacy Policy", "foot.support": "Support"
+        },
+        ru: {
+          docTitle: "Gymfy — чистый трекер тренировок",
+          contact: "Связаться",
+          ring: "Цель на неделю",
+          "hero.title": 'Твои тренировки —<br><span class="accent">наглядно</span>',
+          "hero.lead": "Gymfy — чистый и приватный трекер тренировок. Записывай подходы за секунды, достигай недельной цели и наблюдай, как реально растёт сила — всё на твоём устройстве.",
+          "f1.tag": "Запись", "f1.h": "Записывай подходы за секунды",
+          "f1.p": "Начни тренировку и вводи повторы и вес по ходу. Живой таймер считает время, умные цели переносятся с прошлой тренировки, а на отдыхе можно поставить паузу.",
+          "f2.tag": "Цель недели", "f2.h": "Достигай недельной цели",
+          "f2.p": "Задай, сколько тренировок хочешь в неделю, и смотри, как заполняется кольцо. Следующая тренировка всегда в одно касание на главном экране.",
+          "f3.tag": "Прогресс", "f3.h": "Видь, что реально растёт",
+          "f3.p": "Отслеживай рабочий вес, объём и частоту во времени. Чистые графики показывают реальный прогресс по каждому упражнению — тренируйся по данным, а не на глаз.",
+          "f4.tag": "История", "f4.h": "Весь журнал под рукой",
+          "f4.p": "Все прошлые тренировки списком или в календаре. Открой любую, чтобы посмотреть или изменить записанные подходы, повторы и веса.",
+          "band.h": "Твои данные — только твои",
+          "band.p": 'Gymfy хранит всё локально на твоём устройстве. Без аккаунтов, серверов, сторонних трекеров и аналитики. Читай полную <a href="privacy.html" style="color: var(--emerald-400);">политику конфиденциальности</a>.',
+          "foot.privacy": "Политика конфиденциальности", "foot.support": "Поддержка"
+        }
+      };
+      var buttons = document.querySelectorAll('.lang-switch button');
+      function apply(lang) {
+        var dict = T[lang] || T.en;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var v = dict[el.getAttribute('data-i18n')];
+          if (v != null) el.innerHTML = v;
+        });
+        document.querySelectorAll('img[data-' + lang + ']').forEach(function (img) {
+          img.src = img.getAttribute('data-' + lang);
+        });
+        document.documentElement.lang = lang;
+        if (dict.docTitle) document.title = dict.docTitle;
+        buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set') === lang); });
+        try { localStorage.setItem('gymfy_lang', lang); } catch (e) {}
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('gymfy_lang'); } catch (e) {}
+      var initial = saved || ((navigator.language || 'en').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+      apply(initial);
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { apply(b.getAttribute('data-set')); });
+      });
+    })();
+  </script>
 </body>
 </html>
