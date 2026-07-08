@@ -17,8 +17,16 @@
     line-height: 1.65; -webkit-font-smoothing: antialiased;
   }
   .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 72px; }
-  .back { display: inline-block; color: var(--indigo-400); text-decoration: none; font-weight: 600; font-size: 14px; margin-bottom: 28px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .back { display: inline-block; color: var(--indigo-400); text-decoration: none; font-weight: 600; font-size: 14px; }
   .back:hover { text-decoration: underline; }
+  .lang-switch { display: inline-flex; background: var(--card); border: 1px solid var(--edge); border-radius: 999px; padding: 3px; }
+  .lang-switch button {
+    appearance: none; border: none; background: transparent; color: var(--text-sec);
+    font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+    padding: 5px 14px; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s;
+  }
+  .lang-switch button.active { background: var(--indigo-400); color: #0b0b0f; }
   h1 { font-size: clamp(28px, 6vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
   .updated { color: #71717a; font-size: 14px; margin-top: 10px; margin-bottom: 36px; }
   h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 34px 0 10px; }
@@ -30,61 +38,148 @@
   .card { background: var(--card); border: 1px solid var(--edge); border-radius: 16px; padding: 20px 22px; margin: 18px 0; }
   hr { border: none; border-top: 1px solid var(--edge); margin: 40px 0 24px; }
   .foot { color: #71717a; font-size: 13.5px; }
+  [data-lang] { display: none; }
+  [data-lang].active { display: block; }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="index.html">← Gymfy</a>
-
-    <h1>Privacy Policy</h1>
-    <p class="updated">Gymfy app · Effective date: June 4, 2026</p>
-
-    <div class="card">
-      <p style="margin-bottom:0;"><strong>In short:</strong> Gymfy stores all of your workout data locally on your device. We don't collect personal data, we don't use third-party trackers or analytics, and we don't share anything with anyone.</p>
+    <div class="topbar">
+      <a class="back" href="index.html">← Gymfy</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set="en">EN</button>
+        <button type="button" data-set="ru">RU</button>
+      </div>
     </div>
 
-    <h2>1. Who we are</h2>
-    <p>Gymfy is developed by Yuriy Leontev ("we", "the developer"). For any privacy-related questions you can reach us at <a href="mailto:yulionprimary@gmail.com">yulionprimary@gmail.com</a>.</p>
+    <!-- ENGLISH -->
+    <div data-lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Gymfy app · Effective date: June 4, 2026</p>
 
-    <h2>2. What data the app processes</h2>
-    <p>Gymfy creates and stores the data you enter yourself:</p>
-    <ul>
-      <li>workout records: exercises, sets, weight, reps, notes, dates and durations;</li>
-      <li>your settings: weekly goal, workout templates, language and appearance preferences.</li>
-    </ul>
-    <p>All of this data is <strong>stored only on your device</strong> and never leaves it. The app has no accounts, no sign-in and no servers of ours that your data could be sent to.</p>
+      <div class="card">
+        <p style="margin-bottom:0;"><strong>In short:</strong> Gymfy stores all of your workout data locally on your device. We don't collect personal data, we don't use third-party trackers or analytics, and we don't share anything with anyone.</p>
+      </div>
 
-    <h2>3. What we do NOT collect</h2>
-    <ul>
-      <li>we don't collect your name, email, phone number or any other identifiers;</li>
-      <li>we don't use third-party analytics, advertising or tracking SDKs;</li>
-      <li>we don't track you across apps and websites;</li>
-      <li>we don't sell or share data with third parties.</li>
-    </ul>
+      <h2>1. Who we are</h2>
+      <p>Gymfy is developed by Yuriy Leontev ("we", "the developer"). For any privacy-related questions you can reach us at <a href="mailto:yulionprimary@gmail.com">yulionprimary@gmail.com</a>.</p>
 
-    <h2>4. Notifications</h2>
-    <p>If you allow notifications, they are generated <strong>locally on your device</strong> (for example, workout reminders and reports). The content of notifications is not sent to us and is not shared anywhere. You can revoke this permission in your device settings at any time.</p>
+      <h2>2. What data the app processes</h2>
+      <p>Gymfy creates and stores the data you enter yourself:</p>
+      <ul>
+        <li>workout records: exercises, sets, weight, reps, notes, dates and durations;</li>
+        <li>your settings: weekly goal, workout templates, language and appearance preferences.</li>
+      </ul>
+      <p>All of this data is <strong>stored only on your device</strong> and never leaves it. The app has no accounts, no sign-in and no servers of ours that your data could be sent to.</p>
 
-    <h2>5. Purchases</h2>
-    <p>If the app offers a paid version (Gymfy Pro), payment is handled by the app store (Google Play or the App Store) under its own terms. The developer does not receive or store your payment card details. The store may provide us with anonymized information about the fact of a purchase in order to confirm access to paid features.</p>
+      <h2>3. What we do NOT collect</h2>
+      <ul>
+        <li>we don't collect your name, email, phone number or any other identifiers;</li>
+        <li>we don't use third-party analytics, advertising or tracking SDKs;</li>
+        <li>we don't track you across apps and websites;</li>
+        <li>we don't sell or share data with third parties.</li>
+      </ul>
 
-    <h2>6. Backups</h2>
-    <p>App data may be included in your device's standard backups (for example, a system backup) if you have them enabled. Such backups are managed by you and your OS provider; the developer has no access to them.</p>
+      <h2>4. Notifications</h2>
+      <p>If you allow notifications, they are generated <strong>locally on your device</strong> (for example, workout reminders and reports). The content of notifications is not sent to us and is not shared anywhere. You can revoke this permission in your device settings at any time.</p>
 
-    <h2>7. Children</h2>
-    <p>The app is not specifically directed at children under 13 and does not knowingly collect personal data from them.</p>
+      <h2>5. Purchases</h2>
+      <p>If the app offers a paid version (Gymfy Pro), payment is handled by the app store (Google Play or the App Store) under its own terms. The developer does not receive or store your payment card details. The store may provide us with anonymized information about the fact of a purchase in order to confirm access to paid features.</p>
 
-    <h2>8. Your rights</h2>
-    <p>Because data is stored locally, you have full control over it: you can edit or delete records inside the app at any time, and deleting the app removes its associated data from your device.</p>
+      <h2>6. Backups</h2>
+      <p>App data may be included in your device's standard backups (for example, a system backup) if you have them enabled. Such backups are managed by you and your OS provider; the developer has no access to them.</p>
 
-    <h2>9. Changes to this policy</h2>
-    <p>We may update this policy. The current version is always available on this page with the effective date shown at the top.</p>
+      <h2>7. Children</h2>
+      <p>The app is not specifically directed at children under 13 and does not knowingly collect personal data from them.</p>
 
-    <h2>10. Contact</h2>
-    <p>Privacy questions: <a href="mailto:yulionprimary@gmail.com">yulionprimary@gmail.com</a>.</p>
+      <h2>8. Your rights</h2>
+      <p>Because data is stored locally, you have full control over it: you can edit or delete records inside the app at any time, and deleting the app removes its associated data from your device.</p>
 
-    <hr />
-    <p class="foot">© 2026 Gymfy · YulionApps</p>
+      <h2>9. Changes to this policy</h2>
+      <p>We may update this policy. The current version is always available on this page with the effective date shown at the top.</p>
+
+      <h2>10. Contact</h2>
+      <p>Privacy questions: <a href="mailto:yulionprimary@gmail.com">yulionprimary@gmail.com</a>.</p>
+
+      <hr />
+      <p class="foot">© 2026 Gymfy · YulionApps</p>
+    </div>
+
+    <!-- RUSSIAN -->
+    <div data-lang="ru">
+      <h1>Политика конфиденциальности</h1>
+      <p class="updated">Приложение Gymfy · Дата вступления в силу: 4 июня 2026 г.</p>
+
+      <div class="card">
+        <p style="margin-bottom:0;"><strong>Коротко:</strong> Gymfy хранит все данные о ваших тренировках локально на устройстве. Мы не собираем персональные данные, не используем сторонние трекеры и аналитику и ни с кем ничего не делимся.</p>
+      </div>
+
+      <h2>1. Кто мы</h2>
+      <p>Gymfy разрабатывает Юрий Леонтьев («мы», «разработчик»). По любым вопросам о конфиденциальности пишите на <a href="mailto:yulionprimary@gmail.com">yulionprimary@gmail.com</a>.</p>
+
+      <h2>2. Какие данные обрабатывает приложение</h2>
+      <p>Gymfy создаёт и хранит данные, которые вы вводите сами:</p>
+      <ul>
+        <li>записи тренировок: упражнения, подходы, вес, повторения, заметки, даты и длительность;</li>
+        <li>ваши настройки: недельная цель, шаблоны тренировок, язык и оформление.</li>
+      </ul>
+      <p>Все эти данные <strong>хранятся только на вашем устройстве</strong> и никуда не передаются. В приложении нет аккаунтов, входа и наших серверов, куда данные могли бы отправляться.</p>
+
+      <h2>3. Что мы НЕ собираем</h2>
+      <ul>
+        <li>не собираем имя, email, телефон и любые другие идентификаторы;</li>
+        <li>не используем стороннюю аналитику, рекламу и трекинговые SDK;</li>
+        <li>не отслеживаем вас в других приложениях и на сайтах;</li>
+        <li>не продаём и не передаём данные третьим сторонам.</li>
+      </ul>
+
+      <h2>4. Уведомления</h2>
+      <p>Если вы разрешите уведомления, они формируются <strong>локально на устройстве</strong> (например, напоминания о тренировках и отчёты). Содержимое уведомлений нам не отправляется и никуда не передаётся. Разрешение можно отозвать в настройках устройства в любой момент.</p>
+
+      <h2>5. Покупки</h2>
+      <p>Если приложение предлагает платную версию (Gymfy Pro), оплату обрабатывает магазин приложений (App Store или Google Play) по своим правилам. Разработчик не получает и не хранит данные вашей платёжной карты. Магазин может передать нам обезличенную информацию о факте покупки, чтобы подтвердить доступ к платным функциям.</p>
+
+      <h2>6. Резервные копии</h2>
+      <p>Данные приложения могут попадать в стандартные резервные копии устройства (например, системный бэкап), если они у вас включены. Такими копиями управляете вы и ваш поставщик ОС; у разработчика нет к ним доступа.</p>
+
+      <h2>7. Дети</h2>
+      <p>Приложение не предназначено специально для детей младше 13 лет и не собирает осознанно их персональные данные.</p>
+
+      <h2>8. Ваши права</h2>
+      <p>Поскольку данные хранятся локально, вы полностью ими управляете: можете в любой момент отредактировать или удалить записи внутри приложения, а удаление приложения удаляет связанные с ним данные с устройства.</p>
+
+      <h2>9. Изменения политики</h2>
+      <p>Мы можем обновлять эту политику. Актуальная версия всегда доступна на этой странице, дата вступления в силу указана вверху.</p>
+
+      <h2>10. Контакт</h2>
+      <p>Вопросы по конфиденциальности: <a href="mailto:yulionprimary@gmail.com">yulionprimary@gmail.com</a>.</p>
+
+      <hr />
+      <p class="foot">© 2026 Gymfy · YulionApps</p>
+    </div>
   </div>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.lang-switch button');
+      var titles = { en: 'Privacy Policy — Gymfy', ru: 'Политика конфиденциальности — Gymfy' };
+      function apply(lang) {
+        document.querySelectorAll('[data-lang]').forEach(function (el) {
+          el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+        });
+        buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set') === lang); });
+        document.documentElement.lang = lang;
+        if (titles[lang]) document.title = titles[lang];
+        try { localStorage.setItem('gymfy_privacy_lang', lang); } catch (e) {}
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('gymfy_privacy_lang'); } catch (e) {}
+      var initial = saved || ((navigator.language || 'en').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
+      apply(initial);
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { apply(b.getAttribute('data-set')); });
+      });
+    })();
+  </script>
 </body>
 </html>
